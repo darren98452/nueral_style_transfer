@@ -1,7 +1,9 @@
 /**
- * A highly sophisticated client-side Style Transfer simulation engine.
- * It uses canvas pixel operations, custom blend modes, vector distortion,
- * color extraction, and brushstroke rendering to produce authentic looking results!
+ * Client-side preview mode. This is NOT neural style transfer: it approximates
+ * the look with canvas pixel operations (colour extraction from the style image,
+ * blend modes, distortion and brushstroke texture) so the UI can be tried
+ * without the Python backend. Real stylisation runs in app.py with the
+ * TensorFlow Hub Magenta arbitrary-image-stylization model.
  */
 export function simulateStyleTransfer(
   contentDataUrl: string,

@@ -21,7 +21,14 @@ The application uses a pretrained neural network from TensorFlow Hub to extract 
 * Automatic image preprocessing
 * High-quality image output
 * CPU-optimized inference
-* Fallback processing mode for improved reliability
+* Optional browser-only preview mode (canvas filter, not the neural model) for trying the UI without the backend
+
+## Two processing modes
+
+| Mode | Where it runs | What it does |
+|---|---|---|
+| **Neural (default)** | `app.py` (Flask), CPU, tested on a Raspberry Pi | TensorFlow Hub Magenta *arbitrary-image-stylization-v1-256* model |
+| **Preview** (toggle in the header) | Browser | Canvas colour/texture filter in `src/services/styleTransferSimulator.ts`. Not a neural network; only for trying the UI without the backend |
 
 ## Demo Workflow
 
