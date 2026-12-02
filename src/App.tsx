@@ -34,7 +34,7 @@ export default function App() {
     }
     return {
       backendUrl: 'http://192.168.1.10:5000',
-      isSimulationMode: true, // Default to true for instant preview out-of-the-box!
+      isSimulationMode: false, // Use the real TensorFlow Hub model by default; preview mode is opt-in
       compressionQuality: 0.75,
       maxUploadSizeBytes: 5242880, // 5MB
     };
@@ -120,11 +120,10 @@ export default function App() {
 
       if (settings.isSimulationMode) {
         // --- Client-Side Simulator Engine Mode ---
-        setProcessStep('Calculating color vectors & brushstroke alignment...');
-        await new Promise((resolve) => setTimeout(resolve, 1000));
+        // Preview mode: canvas colour/texture filter, NOT the neural network
+        setProcessStep('Preview mode: applying a canvas colour & texture filter (no neural network)...');
         setProgressPercent(70);
-        setProcessStep('Blended VGG-19 Neural approximations...');
-        
+
         // Run paint canvas simulation
         stylizedBase64 = await simulateStyleTransfer(contentImage, styleImage, {
           strength,
@@ -132,10 +131,7 @@ export default function App() {
           styleName,
         });
 
-        await new Promise((resolve) => setTimeout(resolve, 800));
         setProgressPercent(95);
-        setProcessStep('Final contrast check & noise grain filtering...');
-        await new Promise((resolve) => setTimeout(resolve, 400));
       } else {
         // --- Physical Raspberry Pi Server Mode ---
         setProcessStep(`Uploading elements to Pi Node at ${settings.backendUrl}...`);
